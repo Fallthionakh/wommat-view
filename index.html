@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wommat View</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: net, clinique, efficace — un outil de travail.
+   IDEA: une boîte de médicament : la recherche est l'étiquette, les documents sont la notice.
+   PICTURE: la grande barre de recherche et ses critères, posée en haut comme l'outil lui-même.
+   COLOUR and TYPE: blanc, bloc émeraude #00a86b, bloc rose pâle #ffd6e0, noir ; Schibsted Grotesk.
+   LAYOUT: page découpée en rectangles cerclés de noir ; recherche pleine largeur, puis documents | résultats. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#04140d);--ink:light-dark(#0b0b0b,#e8f4ee);--mut:light-dark(#4a524e,#9fb5aa);--em:#00a86b;--emi:light-dark(#0b0b0b,#04140d);--pk:light-dark(#ffd6e0,#2b1a21);--pki:light-dark(#0b0b0b,#ffd6e0);--line:light-dark(#0b0b0b,#2f5a47);--card:light-dark(#fff,#07201a);--mk:light-dark(#ffe36e,#6b5a00)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--em);color:var(--emi)}
+header .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.05;margin:0;font-weight:800;letter-spacing:-.02em}
+h1 span{font-weight:400}
+header p{margin:0;max-width:46ch;font-weight:500}
+h2{font-size:20px;margin:0 0 12px;font-weight:800}
+.box{border:2px solid var(--line);border-radius:4px;background:var(--card)}
+.search{margin-top:-28px;padding:20px}
+.bar{display:flex;gap:10px}
+.bar input{flex:1;font:inherit;font-size:19px;padding:14px 16px;border:2px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink)}
+button,select,input[type=date],.in{font:inherit;font-size:16px;color:var(--ink)}
+.btn{min-height:44px;padding:0 20px;border:2px solid var(--line);border-radius:4px;background:var(--ink);color:var(--bg);font-weight:700;cursor:pointer}
+.btn.lite{background:transparent;color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px}
+.lbl{font-weight:700;font-size:14px;margin:16px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;padding:0 14px;border:2px solid var(--line);border-radius:999px;background:transparent;cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--em);color:#0b0b0b;border-color:var(--em);font-weight:700}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.in{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:4px;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:14px}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer;font-weight:700}
+.check input{width:22px;height:22px;accent-color:var(--em)}
+details.crit{margin-top:12px;border-top:2px solid var(--line);padding-top:10px}
+details.crit summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin-top:10px}
+.grid label{display:grid;gap:4px;font-size:14px;font-weight:500}
+.grid select,.grid input{padding:9px 10px;border:2px solid var(--line);border-radius:4px;background:var(--bg);min-height:44px}
+.small{display:flex;gap:8px;align-items:center;font-size:14px}
+.small input{width:20px;height:20px;accent-color:var(--em)}
+main .wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){main .wrap{grid-template-columns:minmax(0,1fr)}}
+.docs{background:var(--pk);color:var(--pki);padding:18px;border-color:var(--line)}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;padding:22px 12px;border:2px dashed currentColor;border-radius:4px;cursor:pointer;background:transparent}
+.drop.on{background:var(--em);color:#0b0b0b}
+.drop b{font-size:17px}
+.drop small{opacity:.8}
+.dl{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.dl li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px;border:2px solid var(--line);border-radius:4px;background:var(--card);color:var(--ink)}
+.tag{font-size:12px;font-weight:800;text-transform:uppercase;padding:4px 6px;border-radius:3px;background:var(--ink);color:var(--bg);min-width:44px;text-align:center}
+.nm{font-weight:700;overflow-wrap:anywhere;line-height:1.3}
+.meta{font-size:13px;color:var(--mut)}
+.x{width:36px;height:36px;border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--ink)}
+.mini{margin-top:6px;min-height:32px;padding:0 10px;border:1.5px solid var(--line);border-radius:4px;background:transparent;font-size:13px;cursor:pointer;color:var(--ink)}
+.res{padding:18px;min-height:300px}
+.empty{color:var(--mut);padding:30px 4px}
+.sec{border-top:2px solid var(--line);padding-top:14px;margin-top:18px}
+.sec:first-child{border:0;margin:0;padding:0}
+.kpi{display:flex;flex-wrap:wrap;gap:12px}
+.kpi div{flex:1 1 130px;border:2px solid var(--line);border-radius:4px;padding:10px 12px}
+.kpi b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mut)}
+.bars{display:grid;gap:6px;margin-top:12px}
+.br{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:10px;align-items:center;font-size:14px}
+.br .t{position:relative;padding:4px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.br .t i{position:absolute;inset:0 auto 0 0;background:var(--em);opacity:.35;z-index:0}
+.br .t span{position:relative}
+.br b{text-align:right;font-variant-numeric:tabular-nums}
+.hit{border:2px solid var(--line);border-radius:4px;padding:12px;margin-top:10px}
+.hit h3{margin:0;font-size:17px;overflow-wrap:anywhere}
+.snip{margin:8px 0 0;padding-left:12px;border-left:4px solid var(--em);font-size:15px;overflow-wrap:anywhere}
+mark{background:var(--mk);color:inherit;padding:0 2px;border-radius:2px}
+.ai{white-space:pre-wrap;font-size:15.5px}
+.note{font-size:13px;color:var(--mut);margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:2px solid var(--line);border-radius:4px;color:var(--ink);text-decoration:none;font-weight:700}
+.status{font-size:14px;color:var(--mut);margin-top:10px;min-height:1.4em}
+@media(max-width:600px){.bar{flex-direction:column}.bar .btn{width:100%}}
+@media(prefers-reduced-motion:no-preference){.drop,.chip{transition:background .15s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>wommat <span>view</span></h1>
+  <p>Déposez vos documents, posez votre question : Wommat View cherche dans tout, selon vos critères.</p>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <form class="box search" id="sf">
+    <div class="bar">
+      <input id="q" type="search" placeholder="Ex. : paludisme Thiès -enfant ou &quot;rapport mensuel&quot;" aria-label="Rechercher" autocomplete="off">
+      <button class="btn" type="submit">Rechercher</button>
+    </div>
+
+    <div class="lbl">Ce que je veux comme résultat</div>
+    <div class="chips" id="want">
+      <button type="button" class="chip" data-k="passages" aria-pressed="true">Passages trouvés</button>
+      <button type="button" class="chip" data-k="docs" aria-pressed="true">Liste des documents</button>
+      <button type="button" class="chip" data-k="stats" aria-pressed="false">Statistiques</button>
+      <button type="button" class="chip" data-k="ai" aria-pressed="false" id="aichip">Réponse rédigée par Claude</button>
+    </div>
+    <input class="in" id="precise" style="margin-top:10px" placeholder="Précisez le résultat attendu (facultatif) : ex. « un tableau des chiffres par mois »">
+
+    <div class="row">
+      <label class="check"><input type="checkbox" id="news"> Chercher aussi dans l'actualité</label>
+    </div>
+
+    <details class="crit">
+      <summary>Critères de recherche</summary>
+      <div class="grid">
+        <label>Correspondance
+          <select id="mode"><option value="all">Tous les mots</option><option value="any">Au moins un mot</option><option value="exact">Expression exacte</option></select></label>
+        <label>Type de fichier
+          <select id="ftype"><option value="">Tous</option><option value="pdf">PDF</option><option value="word">Word / texte riche</option><option value="sheet">Tableur / CSV</option><option value="slide">Présentation</option><option value="text">Texte / code</option><option value="image">Image</option><option value="other">Autre</option></select></label>
+        <label>Document
+          <select id="fdoc"><option value="">Tous les documents</option></select></label>
+        <label>Où chercher
+          <select id="where"><option value="both">Contenu et nom</option><option value="content">Contenu seulement</option><option value="name">Nom du fichier seulement</option></select></label>
+        <label>Modifié après le<input type="date" id="d1"></label>
+        <label>Modifié avant le<input type="date" id="d2"></label>
+      </div>
+      <div class="row">
+        <label class="small"><input type="checkbox" id="word"> Mot entier</label>
+        <label class="small"><input type="checkbox" id="cs"> Respecter majuscules et accents</label>
+      </div>
+      <p class="note">Astuces : « guillemets » pour une expression, un tiret pour exclure (-enfant).</p>
+    </details>
+  </form>
+</div></section>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+  <aside class="box docs">
+    <h2>Mes documents</h2>
+    <label class="drop" id="drop" for="file">
+      <b>Déposer des fichiers ici</b>
+      <small>ou toucher pour choisir — tous types : PDF, Word, Excel, PowerPoint, texte, images…</small>
+    </label>
+    <input type="file" id="file" multiple hidden>
+    <ul class="dl" id="dl"></ul>
+    <button type="button" class="mini" id="clear" style="margin-top:12px">Tout retirer</button>
+    <p class="note" style="color:inherit;opacity:.8">Les fichiers restent dans votre navigateur et disparaissent quand vous fermez la page.</p>
+  </aside>
+  <section class="box res" id="res" aria-live="polite">
+    <h2>Résultats</h2>
+    <div id="out"><p class="empty">Tapez votre recherche puis appuyez sur Rechercher.</p></div>
+    <div class="status" id="st"></div>
+  </section>
+</div></main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const docs=[];let nid=1;let sample=null;let canImg=false;let aiCtl=null;
+const CAT={pdf:'pdf',doc:'word',docx:'word',odt:'word',rtf:'word',xls:'sheet',xlsx:'sheet',ods:'sheet',csv:'sheet',tsv:'sheet',ppt:'slide',pptx:'slide',odp:'slide',txt:'text',md:'text',json:'text',xml:'text',html:'text',htm:'text',log:'text',js:'text',css:'text',py:'text',sql:'text',yml:'text',yaml:'text',ini:'text',jpg:'image',jpeg:'image',png:'image',gif:'image',webp:'image',bmp:'image',svg:'image',heic:'image'};
+const extOf=n=>(n.match(/\.([a-z0-9]+)$/i)||[,''])[1].toLowerCase();
+const size=b=>b<1024?b+' o':b<1048576?(b/1024).toFixed(0)+' Ko':(b/1048576).toFixed(1)+' Mo';
+
+const scripts={};
+const load=u=>scripts[u]||(scripts[u]=new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>ko(new Error('Chargement impossible'));document.head.appendChild(s)}));
+const CDN='https://cdnjs.cloudflare.com/ajax/libs/';
+const stripXml=x=>x.replace(/<\/(a:p|text:p|w:p|text:h)>/g,'\n').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/[ \t]+/g,' ');
+
+async function extract(f,ext){
+  const cat=CAT[ext]||'other';
+  if(cat==='text'||ext==='csv'||ext==='tsv'){let t=await f.text();if(ext==='html'||ext==='htm'||ext==='xml')t=stripXml(t);return t}
+  if(ext==='pdf'){
+    await load(CDN+'pdf.js/3.11.174/pdf.min.js');await load(CDN+'pdf.js/3.11.174/pdf.worker.min.js');
+    pdfjsLib.GlobalWorkerOptions.workerSrc=CDN+'pdf.js/3.11.174/pdf.worker.min.js';
+    const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;let out='';
+    for(let i=1;i<=pdf.numPages;i++){const c=await (await pdf.getPage(i)).getTextContent();out+=c.items.map(it=>it.str).join(' ')+'\n\n'}
+    return out}
+  if(ext==='docx'){await load(CDN+'mammoth/1.6.0/mammoth.browser.min.js');return (await mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()})).value}
+  if(ext==='xlsx'||ext==='xls'||ext==='ods'){await load(CDN+'xlsx/0.18.5/xlsx.full.min.js');const wb=XLSX.read(await f.arrayBuffer());return wb.SheetNames.map(n=>'Feuille '+n+'\n'+XLSX.utils.sheet_to_csv(wb.Sheets[n])).join('\n\n')}
+  if(['pptx','odt','odp','epub'].includes(ext)){
+    await load(CDN+'jszip/3.10.1/jszip.min.js');const z=await JSZip.loadAsync(await f.arrayBuffer());
+    const names=Object.keys(z.files).filter(n=>/(slides\/slide\d+\.xml|content\.xml|\.x?html?)$/i.test(n)).sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+    let out='';for(const n of names)out+=stripXml(await z.file(n).async('string'))+'\n\n';return out}
+  if(cat==='image')return '';
+  const t=await f.slice(0,4000).text();const bad=(t.match(/[\u0000-\u0008\u000e-\u001f\ufffd]/g)||[]).length;
+  return bad<t.length*0.02?await f.text():'';
+}
+
+async function add(files){
+  for(const f of files){
+    const ext=extOf(f.name);const d={id:nid++,name:f.name,ext,cat:CAT[ext]||'other',size:f.size,date:f.lastModified,text:'',status:'Lecture…',file:f,nc:{}};
+    docs.push(d);renderDocs();
+    try{d.text=(await extract(f,ext)).replace(/\r/g,'');
+      d.status=d.text.trim()?d.text.split(/\s+/).filter(Boolean).length.toLocaleString('fr')+' mots':(d.cat==='image'?'Image — recherche par nom':'Pas de texte lisible — recherche par nom')}
+    catch(e){d.status='Lecture impossible — recherche par nom'}
+    renderDocs();
+  }
+}
+function renderDocs(){
+  $('#dl').innerHTML=docs.length?docs.map(d=>`<li><span class="tag">${esc(d.ext||'?')}</span><div><div class="nm">${esc(d.name)}</div><div class="meta">${size(d.size)} · ${esc(d.status)}</div>${d.cat==='image'&&canImg&&!d.text?`<button class="mini" data-img="${d.id}">Lire l'image avec Claude</button>`:''}</div><button class="x" data-rm="${d.id}" aria-label="Retirer ${esc(d.name)}">×</button></li>`).join(''):'<li style="display:block;border-style:dashed">Aucun document pour l\'instant.</li>';
+  const v=$('#fdoc').value;$('#fdoc').innerHTML='<option value="">Tous les documents</option>'+docs.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('');$('#fdoc').value=v;
+}
+
+function norm(s,cs){let out='',map=[];for(let i=0;i<s.length;i++){let n=cs?s[i]:s[i].toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');for(const ch of n){out+=ch;map.push(i)}}return{out,map}}
+const nq=(s,cs)=>norm(s,cs).out;
+const isW=c=>c!==undefined&&/[\p{L}\p{N}]/u.test(c);
+function find(hay,needle,whole){const r=[];if(!needle)return r;let i=hay.indexOf(needle);while(i>-1&&r.length<2000){const e=i+needle.length;if(!whole||(!isW(hay[i-1])&&!isW(hay[e])))r.push([i,e]);i=hay.indexOf(needle,i+1)}return r}
+function parse(q,mode,cs){
+  if(mode==='exact')return{pos:[{t:nq(q.replace(/"/g,'').trim(),cs),raw:q.replace(/"/g,'').trim(),ph:true}].filter(x=>x.t),neg:[]};
+  const pos=[],neg=[];for(const m of q.match(/-?"[^"]+"|\S+/g)||[]){const n=m.startsWith('-')&&m.length>1;const raw=(n?m.slice(1):m).replace(/"/g,'');if(!raw)continue;(n?neg:pos).push({t:nq(raw,cs),raw,ph:/\s/.test(raw)})}
+  return{pos,neg};
+}
+function opts(){return{mode:$('#mode').value,ft:$('#ftype').value,fd:$('#fdoc').value,where:$('#where').value,d1:$('#d1').value?new Date($('#d1').value).getTime():0,d2:$('#d2').value?new Date($('#d2').value).getTime()+864e5:0,whole:$('#word').checked,cs:$('#cs').checked}}
+
+function search(q,o){
+  const {pos,neg}=parse(q,o.mode,o.cs);const res=[];
+  for(const d of docs){
+    if(o.ft&&d.cat!==o.ft)continue;if(o.fd&&String(d.id)!==o.fd)continue;if(o.d1&&d.date<o.d1)continue;if(o.d2&&d.date>o.d2)continue;
+    const key=o.cs?'c':'i';const N=d.nc[key]||(d.nc[key]=norm(d.text,o.cs));const nm=nq(d.name,o.cs);
+    const inT=o.where!=='name',inN=o.where!=='content';
+    if(neg.some(t=>(inT&&find(N.out,t.t,o.whole).length)||(inN&&find(nm,t.t,o.whole).length)))continue;
+    let hits=[],score=0,per={},ok=0;
+    for(const t of pos){const h=inT?find(N.out,t.t,o.whole):[];const hn=inN?find(nm,t.t,o.whole).length:0;per[t.raw]=h.length;if(h.length||hn)ok++;hits=hits.concat(h);score+=Math.log1p(h.length)*(t.ph?2:1)+(hn?3:0)}
+    if(pos.length&&(o.mode==='any'?ok===0:ok<pos.length))continue;
+    hits.sort((a,b)=>a[0]-b[0]);
+    res.push({d,score:pos.length?score:0,count:hits.length,per,hits:hits.map(([s,e])=>[N.map[s],N.map[e-1]+1])});
+  }
+  return{res:res.sort((a,b)=>b.score-a.score||b.count-a.count),pos,neg};
+}
+function snips(r,n,pad){
+  const t=r.d.text,out=[];let last=-1;
+  for(const [s] of r.hits){if(s<last)continue;const a=Math.max(0,s-pad),b=Math.min(t.length,s+pad);out.push([a,b]);last=b;if(out.length>=n)break}
+  return out.map(([a,b])=>{let h='',p=a;for(const [s,e] of r.hits){if(e<=a||s>=b||s<p)continue;h+=esc(t.slice(p,s))+'<mark>'+esc(t.slice(s,Math.min(e,b)))+'</mark>';p=Math.min(e,b)}h+=esc(t.slice(p,b));return(a>0?'… ':'')+h.replace(/\s+/g,' ')+(b<t.length?' …':'')});
+}
+const want=()=>[...document.querySelectorAll('#want .chip[aria-pressed=true]')].map(b=>b.dataset.k);
+
+function run(e){
+  e&&e.preventDefault();const q=$('#q').value.trim();const o=opts();const w=want();const news=$('#news').checked;
+  if(aiCtl)aiCtl.abort();
+  if(!q&&!docs.length){$('#out').innerHTML='<p class="empty">Ajoutez des documents ou tapez une recherche.</p>';return}
+  const {res,pos}=search(q,o);let h='';
+  const total=res.reduce((s,r)=>s+r.count,0);
+  if(!docs.length)h+='<div class="sec"><p class="empty" style="padding:0">Aucun document chargé : seule l\'actualité peut être consultée.</p></div>';
+  else if(!res.length)h+=`<div class="sec"><p class="empty" style="padding:0">Aucun document ne correspond à « ${esc(q)} » avec ces critères. Essayez « Au moins un mot » ou retirez un filtre.</p></div>`;
+  if(res.length&&w.includes('stats')){
+    const mx=Math.max(1,...res.map(r=>r.count));
+    h+=`<div class="sec"><h2>Statistiques</h2><div class="kpi"><div><b>${res.length}</b><span>document${res.length>1?'s':''} sur ${docs.length}</span></div><div><b>${total.toLocaleString('fr')}</b><span>occurrences</span></div>${pos.map(t=>`<div><b>${res.reduce((s,r)=>s+(r.per[t.raw]||0),0).toLocaleString('fr')}</b><span>« ${esc(t.raw)} »</span></div>`).join('')}</div>
+    <div class="bars">${res.slice(0,12).map(r=>`<div class="br"><div class="t"><i style="width:${(r.count/mx*100).toFixed(1)}%"></i><span>${esc(r.d.name)}</span></div><b>${r.count}</b></div>`).join('')}</div></div>`}
+  if(res.length&&w.includes('docs'))h+=`<div class="sec"><h2>Documents trouvés (${res.length})</h2>${res.map((r,i)=>`<div class="hit"><h3>${i+1}. ${esc(r.d.name)}</h3><div class="meta">${esc(r.d.ext.toUpperCase()||'Fichier')} · ${size(r.d.size)} · modifié le ${new Date(r.d.date).toLocaleDateString('fr')} · ${r.count} occurrence${r.count>1?'s':''}</div></div>`).join('')}</div>`;
+  if(res.length&&w.includes('passages')){const withHits=res.filter(r=>r.hits.length);
+    h+=`<div class="sec"><h2>Passages trouvés</h2>${withHits.length?withHits.slice(0,20).map(r=>`<div class="hit"><h3>${esc(r.d.name)}</h3>${snips(r,4,110).map(s=>`<p class="snip">${s}</p>`).join('')}${r.count>4?`<div class="note">+ ${r.count-4} autre(s) occurrence(s)</div>`:''}</div>`).join(''):'<p class="note">Les correspondances portent sur les noms de fichiers, sans passage dans le texte.</p>'}</div>`}
+  if(w.includes('ai'))h+=`<div class="sec"><h2>Réponse rédigée par Claude</h2><div class="ai" id="aiout">${sample?'Rédaction en cours…':'Claude n\'est pas disponible sur cette page.'}</div><p class="note">Rédigée à partir des passages trouvés dans vos documents. Vérifiez dans les sources.</p></div>`;
+  if(news){const u=encodeURIComponent(q||'santé Sénégal');
+    h+=`<div class="sec"><h2>Dans l'actualité</h2><div class="links"><a href="https://news.google.com/search?q=${u}&hl=fr&gl=SN&ceid=SN:fr" target="_blank" rel="noopener">Google Actualités ↗</a><a href="https://www.bing.com/news/search?q=${u}&setlang=fr" target="_blank" rel="noopener">Bing Actualités ↗</a><a href="https://duckduckgo.com/?q=${u}&iar=news&ia=news" target="_blank" rel="noopener">DuckDuckGo Actualités ↗</a></div>${sample?'<div class="ai" id="newsout" style="margin-top:12px">Claude prépare un point de contexte…</div><p class="note">Le point de Claude vient de ses connaissances et peut ne pas inclure les toutes dernières nouvelles : ouvrez les liens pour l\'actualité du jour.</p>':''}</div>`}
+  $('#out').innerHTML=h||'<p class="empty">Choisissez au moins un type de résultat.</p>';
+  $('#st').textContent=docs.length?`${res.length} document(s) correspondant(s) · ${total} occurrence(s)`:'';
+  if(sample&&(w.includes('ai')||news)){aiCtl=new AbortController();askAI(q,res,w.includes('ai'),news,aiCtl.signal)}
+}
+
+async function askAI(q,res,doAi,news,signal){
+  const prec=$('#precise').value.trim();
+  if(doAi){const el=$('#aiout');
+    let ctx='',budget=14000;
+    for(const r of res.slice(0,10)){if(budget<=0)break;const t=r.d.text;let part='';let last=-1;
+      if(!r.hits.length)part=t.slice(0,1500);
+      for(const [s] of r.hits){if(s<last)continue;const a=Math.max(0,s-350),b=Math.min(t.length,s+350);part+='… '+t.slice(a,b).replace(/\s+/g,' ')+' …\n';last=b;if(part.length>3000)break}
+      part=part.slice(0,Math.min(3000,budget));budget-=part.length;ctx+=`\n### Document : ${r.d.name}\n${part}\n`}
+    if(!ctx.trim()){el.textContent='Aucun passage à analyser pour cette recherche.'}
+    else{const p=`Tu es l'assistant de recherche « Wommat View ». Réponds en français, clairement, uniquement à partir des extraits ci-dessous, en citant le nom du document entre crochets pour chaque information. Si les extraits ne permettent pas de répondre, dis-le.\n\nRecherche : ${q||'(aucun mot-clé)'}\nRésultat attendu : ${prec||'une réponse synthétique et utile'}\n\nExtraits :${ctx}`;
+      try{await sample(p,{signal,onText:({text})=>{el.textContent=text}})}catch(e){if(e.name!=='AbortError'&&e.code!=='aborted')el.textContent=e.code==='rate_limited'?'Trop de demandes, réessayez dans un moment.':e.code==='not_granted'?'Accès à Claude refusé pour cette page.':'Réponse impossible pour le moment.'}}}
+  if(news&&q){const el=$('#newsout');if(!el)return;
+    try{await sample(`En français, en 5 points courts maximum, donne le contexte d'actualité que tu connais sur : « ${q} »${prec?' (besoin : '+prec+')':''}. Indique les dates quand tu les connais. Commence par une phrase rappelant que tes connaissances s'arrêtent à une certaine date. N'invente rien.`,{signal,modelTier:'quick',onText:({text})=>{el.textContent=text}})}catch(e){if(e.name!=='AbortError')el.textContent='Point de contexte indisponible.'}}
+  else if(news){const el=$('#newsout');if(el)el.textContent='Tapez un sujet pour obtenir un point de contexte.'}
+}
+
+async function readImg(id){
+  const d=docs.find(x=>x.id==id);if(!d||!sample)return;d.status='Lecture par Claude…';renderDocs();
+  try{const r=await sample('Transcris fidèlement tout le texte visible sur cette image, puis décris-la en deux phrases. Réponds en français, sans commentaire.',{images:[d.file]});d.text=r.text;d.nc={};d.status=d.text.split(/\s+/).length+' mots (lus par Claude)'}
+  catch(e){d.status='Lecture impossible — recherche par nom'}
+  renderDocs();
+}
+
+$('#sf').addEventListener('submit',run);
+$('#want').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||b.disabled)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+const drop=$('#drop');
+$('#file').addEventListener('change',e=>{add([...e.target.files]);e.target.value=''});
+['dragenter','dragover'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(t=>drop.addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on')}));
+drop.addEventListener('drop',e=>add([...e.dataTransfer.files]));
+$('#dl').addEventListener('click',e=>{const r=e.target.closest('[data-rm]');if(r){docs.splice(docs.findIndex(d=>d.id==r.dataset.rm),1);renderDocs();return}const i=e.target.closest('[data-img]');if(i)readImg(i.dataset.img)});
+$('#clear').addEventListener('click',()=>{docs.length=0;renderDocs();$('#out').innerHTML='<p class="empty">Tapez votre recherche puis appuyez sur Rechercher.</p>';$('#st').textContent=''});
+
+// Document d'exemple pour essayer tout de suite (à retirer avec ×)
+const demo='Rapport mensuel d\'activité — Service de pédiatrie, octobre 2026 (document d\'exemple)\n\nConsultations : 412 consultations ce mois, dont 96 cas de paludisme confirmés par TDR. Les cas de paludisme ont augmenté de 18 % par rapport à septembre, en lien avec la saison des pluies.\nHospitalisations : 58 enfants hospitalisés. Durée moyenne de séjour : 4,2 jours.\nVaccination : 230 enfants vaccinés (Penta 3 et rougeole).\nRuptures de stock : amoxicilline sirop en rupture du 12 au 19 octobre.\nRecommandation : renforcer la distribution de moustiquaires imprégnées dans les districts de Thiès et Mbour.';
+add([new File([demo],'exemple-rapport-pediatrie.txt',{type:'text/plain',lastModified:Date.now()})]);
+$('#q').value='paludisme';
+
+renderDocs();
+if(window.claude&&claude.use)claude.use('sample').then(async s=>{sample=s;if(s){try{canImg=!!(await s.limits()).images}catch(e){}renderDocs()}else{$('#aichip').disabled=true;$('#aichip').setAttribute('aria-pressed','false')}});
+else{$('#aichip').disabled=true}
+}
+</script>
+</body>
+</html>

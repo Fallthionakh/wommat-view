@@ -85,6 +85,7 @@ mark{background:var(--mk);color:inherit;padding:0 2px;border-radius:2px}
 .note{font-size:13px;color:var(--mut);margin-top:8px}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .links a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:2px solid var(--line);border-radius:4px;color:var(--ink);text-decoration:none;font-weight:700}
+.art{display:block;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}.art:last-child{border-bottom:0}.art b{display:block;font-size:16px;line-height:1.35}.art b:hover{text-decoration:underline}.art span{font-size:13px;color:var(--mut)}
 .status{font-size:14px;color:var(--mut);margin-top:10px;min-height:1.4em}
 @media(max-width:600px){.bar{flex-direction:column}.bar .btn{width:100%}}
 @media(prefers-reduced-motion:no-preference){.drop,.chip{transition:background .15s}}
@@ -162,6 +163,8 @@ mark{background:var(--mk);color:inherit;padding:0 2px;border-radius:2px}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Adresse du relais d'actualités (Cloudflare Worker, voir cloudflare-worker/actualites.js). Vide = liens seulement.
+const NEWS_PROXY='';
 const docs=[];let nid=1;let sample=null;let canImg=false;let aiCtl=null;
 const CAT={pdf:'pdf',doc:'word',docx:'word',odt:'word',rtf:'word',xls:'sheet',xlsx:'sheet',ods:'sheet',csv:'sheet',tsv:'sheet',ppt:'slide',pptx:'slide',odp:'slide',txt:'text',md:'text',json:'text',xml:'text',html:'text',htm:'text',log:'text',js:'text',css:'text',py:'text',sql:'text',yml:'text',yaml:'text',ini:'text',jpg:'image',jpeg:'image',png:'image',gif:'image',webp:'image',bmp:'image',svg:'image',heic:'image'};
 const extOf=n=>(n.match(/\.([a-z0-9]+)$/i)||[,''])[1].toLowerCase();
@@ -257,10 +260,24 @@ function run(e){
     h+=`<div class="sec"><h2>Passages trouvés</h2>${withHits.length?withHits.slice(0,20).map(r=>`<div class="hit"><h3>${esc(r.d.name)}</h3>${snips(r,4,110).map(s=>`<p class="snip">${s}</p>`).join('')}${r.count>4?`<div class="note">+ ${r.count-4} autre(s) occurrence(s)</div>`:''}</div>`).join(''):'<p class="note">Les correspondances portent sur les noms de fichiers, sans passage dans le texte.</p>'}</div>`}
   if(w.includes('ai'))h+=`<div class="sec"><h2>Réponse rédigée par Claude</h2><div class="ai" id="aiout">${sample?'Rédaction en cours…':'Claude n\'est pas disponible sur cette page.'}</div><p class="note">Rédigée à partir des passages trouvés dans vos documents. Vérifiez dans les sources.</p></div>`;
   if(news){const u=encodeURIComponent(q||'santé Sénégal');
-    h+=`<div class="sec"><h2>Dans l'actualité</h2><div class="links"><a href="https://news.google.com/search?q=${u}&hl=fr&gl=SN&ceid=SN:fr" target="_blank" rel="noopener">Google Actualités ↗</a><a href="https://www.bing.com/news/search?q=${u}&setlang=fr" target="_blank" rel="noopener">Bing Actualités ↗</a><a href="https://duckduckgo.com/?q=${u}&iar=news&ia=news" target="_blank" rel="noopener">DuckDuckGo Actualités ↗</a></div>${sample?'<div class="ai" id="newsout" style="margin-top:12px">Claude prépare un point de contexte…</div><p class="note">Le point de Claude vient de ses connaissances et peut ne pas inclure les toutes dernières nouvelles : ouvrez les liens pour l\'actualité du jour.</p>':''}</div>`}
+    h+=`<div class="sec"><h2>Dans l'actualité</h2><div class="links"><a href="https://news.google.com/search?q=${u}&hl=fr&gl=SN&ceid=SN:fr" target="_blank" rel="noopener">Google Actualités ↗</a><a href="https://www.bing.com/news/search?q=${u}&setlang=fr" target="_blank" rel="noopener">Bing Actualités ↗</a><a href="https://duckduckgo.com/?q=${u}&iar=news&ia=news" target="_blank" rel="noopener">DuckDuckGo Actualités ↗</a></div>${NEWS_PROXY?'<div id="newslist" style="margin-top:12px"><p class="note">Recherche des articles récents…</p></div>':''}${sample?'<div class="ai" id="newsout" style="margin-top:12px">Claude prépare un point de contexte…</div><p class="note">Le point de Claude vient de ses connaissances et peut ne pas inclure les toutes dernières nouvelles : ouvrez les liens pour l\'actualité du jour.</p>':''}</div>`}
   $('#out').innerHTML=h||'<p class="empty">Choisissez au moins un type de résultat.</p>';
   $('#st').textContent=docs.length?`${res.length} document(s) correspondant(s) · ${total} occurrence(s)`:'';
+  if(news&&NEWS_PROXY)loadNews(q||'santé Sénégal');
   if(sample&&(w.includes('ai')||news)){aiCtl=new AbortController();askAI(q,res,w.includes('ai'),news,aiCtl.signal)}
+}
+
+let newsCtl=null;
+async function loadNews(q){
+  const el=$('#newslist');if(!el)return;
+  if(newsCtl)newsCtl.abort();newsCtl=new AbortController();
+  try{
+    const r=await fetch(NEWS_PROXY+'?q='+encodeURIComponent(q),{signal:newsCtl.signal});
+    const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
+    const a=j.articles||[];
+    el.innerHTML=a.length?`<p class="note">${a.length} article(s) récent(s) pour « ${esc(q)} » (Google Actualités, Sénégal, en français)</p>`+a.map(x=>{const d=x.date?new Date(x.date):null;const ds=d&&!isNaN(d)?d.toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'}):'';
+      return `<a class="art" href="${esc(/^https?:/.test(x.lien)?x.lien:'#')}" target="_blank" rel="noopener"><b>${esc(x.titre)}</b><span>${esc(x.source||'')}${x.source&&ds?' · ':''}${esc(ds)}</span></a>`}).join(''):`<p class="note">Aucun article récent trouvé pour « ${esc(q)} ».</p>`;
+  }catch(e){if(e.name!=='AbortError')el.innerHTML='<p class="note">Actualités indisponibles pour le moment : utilisez les liens ci-dessus.</p>'}
 }
 
 async function askAI(q,res,doAi,news,signal){

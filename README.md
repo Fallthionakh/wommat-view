@@ -18,3 +18,13 @@ Les fichiers sont lus **uniquement dans votre navigateur**. Ils ne sont envoyés
 ## Utilisation
 
 Ouvrez `index.html` dans un navigateur, ou publiez le dépôt avec GitHub Pages. Une connexion internet est nécessaire pour la police et les bibliothèques de lecture (pdf.js, mammoth, xlsx, JSZip) chargées depuis cdnjs.
+
+## Actualités en direct (facultatif)
+
+Les navigateurs interdisent à une page de lire directement Google Actualités. Le dossier `cloudflare-worker/` contient un petit relais gratuit (Cloudflare Worker) qui lit le flux d'actualités et le renvoie à la page.
+
+1. Cloudflare → Workers & Pages → Create → Worker → nommez-le `wommat-actualites` → Deploy.
+2. Edit code : remplacez tout par le contenu de `cloudflare-worker/actualites.js` → Deploy.
+3. Copiez l'adresse du Worker (ex. `https://wommat-actualites.<compte>.workers.dev`) dans `index.html`, ligne `const NEWS_PROXY='';`.
+
+Tant que `NEWS_PROXY` est vide, la case « Chercher aussi dans l'actualité » affiche seulement des liens vers Google, Bing et DuckDuckGo Actualités.

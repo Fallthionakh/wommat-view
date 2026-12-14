@@ -283,7 +283,7 @@ async function loadNews(q,o){
     if(!newsData){const r=await fetch('actualites.json',{cache:'no-cache',signal:newsCtl.signal});if(!r.ok)throw new Error(r.status);newsData=await r.json()}
     const all=newsData.articles||[];const maj=fmtDate(newsData.maj);
     const {pos,neg}=parse(q,o.mode,o.cs);
-    const hit=a=>{const t=nq(a.titre+' '+(a.source||'')+' '+(a.sujets||[]).join(' '),o.cs);
+    const hit=a=>{const t=nq(a.titre+' '+(a.source||''),o.cs);
       if(neg.some(x=>find(t,x.t,o.whole).length))return false;if(!pos.length)return true;
       const n=pos.filter(x=>find(t,x.t,o.whole).length).length;return o.mode==='any'?n>0:n===pos.length};
     const a=all.filter(x=>{if(o.d1&&x.date&&Date.parse(x.date)<o.d1)return false;if(o.d2&&x.date&&Date.parse(x.date)>o.d2)return false;return hit(x)});

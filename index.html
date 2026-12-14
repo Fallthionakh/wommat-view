@@ -260,23 +260,36 @@ function run(e){
     h+=`<div class="sec"><h2>Passages trouvés</h2>${withHits.length?withHits.slice(0,20).map(r=>`<div class="hit"><h3>${esc(r.d.name)}</h3>${snips(r,4,110).map(s=>`<p class="snip">${s}</p>`).join('')}${r.count>4?`<div class="note">+ ${r.count-4} autre(s) occurrence(s)</div>`:''}</div>`).join(''):'<p class="note">Les correspondances portent sur les noms de fichiers, sans passage dans le texte.</p>'}</div>`}
   if(w.includes('ai'))h+=`<div class="sec"><h2>Réponse rédigée par Claude</h2><div class="ai" id="aiout">${sample?'Rédaction en cours…':'Claude n\'est pas disponible sur cette page.'}</div><p class="note">Rédigée à partir des passages trouvés dans vos documents. Vérifiez dans les sources.</p></div>`;
   if(news){const u=encodeURIComponent(q||'santé Sénégal');
-    h+=`<div class="sec"><h2>Dans l'actualité</h2><div class="links"><a href="https://news.google.com/search?q=${u}&hl=fr&gl=SN&ceid=SN:fr" target="_blank" rel="noopener">Google Actualités ↗</a><a href="https://www.bing.com/news/search?q=${u}&setlang=fr" target="_blank" rel="noopener">Bing Actualités ↗</a><a href="https://duckduckgo.com/?q=${u}&iar=news&ia=news" target="_blank" rel="noopener">DuckDuckGo Actualités ↗</a></div>${NEWS_PROXY?'<div id="newslist" style="margin-top:12px"><p class="note">Recherche des articles récents…</p></div>':''}${sample?'<div class="ai" id="newsout" style="margin-top:12px">Claude prépare un point de contexte…</div><p class="note">Le point de Claude vient de ses connaissances et peut ne pas inclure les toutes dernières nouvelles : ouvrez les liens pour l\'actualité du jour.</p>':''}</div>`}
+    h+=`<div class="sec"><h2>Dans l'actualité</h2><div class="links"><a href="https://news.google.com/search?q=${u}&hl=fr&gl=SN&ceid=SN:fr" target="_blank" rel="noopener">Google Actualités ↗</a><a href="https://www.bing.com/news/search?q=${u}&setlang=fr" target="_blank" rel="noopener">Bing Actualités ↗</a><a href="https://duckduckgo.com/?q=${u}&iar=news&ia=news" target="_blank" rel="noopener">DuckDuckGo Actualités ↗</a></div><div id="newslist" style="margin-top:12px"><p class="note">Recherche des articles récents…</p></div>${sample?'<div class="ai" id="newsout" style="margin-top:12px">Claude prépare un point de contexte…</div><p class="note">Le point de Claude vient de ses connaissances et peut ne pas inclure les toutes dernières nouvelles : ouvrez les liens pour l\'actualité du jour.</p>':''}</div>`}
   $('#out').innerHTML=h||'<p class="empty">Choisissez au moins un type de résultat.</p>';
   $('#st').textContent=docs.length?`${res.length} document(s) correspondant(s) · ${total} occurrence(s)`:'';
-  if(news&&NEWS_PROXY)loadNews(q||'santé Sénégal');
+  if(news)loadNews(q,o);
   if(sample&&(w.includes('ai')||news)){aiCtl=new AbortController();askAI(q,res,w.includes('ai'),news,aiCtl.signal)}
 }
 
-let newsCtl=null;
-async function loadNews(q){
+let newsCtl=null,newsData=null;
+const fmtDate=x=>{const d=x?new Date(x):null;return d&&!isNaN(d)?d.toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'}):''};
+const artHtml=x=>`<a class="art" href="${esc(/^https?:/.test(x.lien)?x.lien:'#')}" target="_blank" rel="noopener"><b>${esc(x.titre)}</b><span>${esc(x.source||'')}${x.source&&x.date?' · ':''}${esc(fmtDate(x.date))}</span></a>`;
+async function loadNews(q,o){
   const el=$('#newslist');if(!el)return;
   if(newsCtl)newsCtl.abort();newsCtl=new AbortController();
   try{
-    const r=await fetch(NEWS_PROXY+'?q='+encodeURIComponent(q),{signal:newsCtl.signal});
-    const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
-    const a=j.articles||[];
-    el.innerHTML=a.length?`<p class="note">${a.length} article(s) récent(s) pour « ${esc(q)} » (Google Actualités, Sénégal, en français)</p>`+a.map(x=>{const d=x.date?new Date(x.date):null;const ds=d&&!isNaN(d)?d.toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'}):'';
-      return `<a class="art" href="${esc(/^https?:/.test(x.lien)?x.lien:'#')}" target="_blank" rel="noopener"><b>${esc(x.titre)}</b><span>${esc(x.source||'')}${x.source&&ds?' · ':''}${esc(ds)}</span></a>`}).join(''):`<p class="note">Aucun article récent trouvé pour « ${esc(q)} ».</p>`;
+    // 1) Relais en direct (Cloudflare Worker), s'il est configuré
+    if(NEWS_PROXY&&q){
+      const r=await fetch(NEWS_PROXY+'?q='+encodeURIComponent(q),{signal:newsCtl.signal});const j=await r.json();if(!r.ok)throw new Error(j.error||r.status);
+      const a=j.articles||[];
+      el.innerHTML=a.length?`<p class="note">${a.length} article(s) récent(s) pour « ${esc(q)} » (Google Actualités, en direct)</p>`+a.map(artHtml).join(''):`<p class="note">Aucun article récent trouvé pour « ${esc(q)} ».</p>`;return}
+    // 2) Actualités collectées toutes les heures par GitHub Actions (actualites.json)
+    if(!newsData){const r=await fetch('actualites.json',{cache:'no-cache',signal:newsCtl.signal});if(!r.ok)throw new Error(r.status);newsData=await r.json()}
+    const all=newsData.articles||[];const maj=fmtDate(newsData.maj);
+    const {pos,neg}=parse(q,o.mode,o.cs);
+    const hit=a=>{const t=nq(a.titre+' '+(a.source||'')+' '+(a.sujets||[]).join(' '),o.cs);
+      if(neg.some(x=>find(t,x.t,o.whole).length))return false;if(!pos.length)return true;
+      const n=pos.filter(x=>find(t,x.t,o.whole).length).length;return o.mode==='any'?n>0:n===pos.length};
+    const a=all.filter(x=>{if(o.d1&&x.date&&Date.parse(x.date)<o.d1)return false;if(o.d2&&x.date&&Date.parse(x.date)>o.d2)return false;return hit(x)});
+    const head=`<p class="note">${a.length} article(s)${q?` pour « ${esc(q)} »`:''} parmi ${all.length} collectés · mis à jour le ${esc(maj)}</p>`;
+    el.innerHTML=a.length?head+a.slice(0,40).map(artHtml).join('')+(a.length>40?`<p class="note">+ ${a.length-40} autre(s) : précisez la recherche.</p>`:'')
+      :head+`<p class="note">Rien dans les sujets suivis (${esc((newsData.sujets||[]).join(', '))}). Utilisez les liens ci-dessus pour chercher partout.</p>`;
   }catch(e){if(e.name!=='AbortError')el.innerHTML='<p class="note">Actualités indisponibles pour le moment : utilisez les liens ci-dessus.</p>'}
 }
 

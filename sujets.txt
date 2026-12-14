@@ -1,0 +1,16 @@
+# Sujets d'actualité suivis par Wommat View (un par ligne, mis à jour toutes les heures).
+# Ajoutez ou retirez des lignes : la page cherche ensuite dans les articles collectés.
+Sénégal santé
+Thiès
+Thiès hôpital
+Kaolack hôpital
+Mbour santé
+ministère de la Santé Sénégal
+hôpital Sénégal
+paludisme Sénégal
+vaccination Sénégal
+grève santé Sénégal
+pharmacie Sénégal médicaments
+couverture maladie universelle Sénégal
+santé maternelle Sénégal
+santé numérique Afrique

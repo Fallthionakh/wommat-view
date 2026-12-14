@@ -1,0 +1,36 @@
+name: Actualités Wommat View
+
+on:
+  schedule:
+    - cron: "17 * * * *" # toutes les heures
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["sujets.txt", "scripts/actualites.mjs", ".github/workflows/actualites.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: actualites
+  cancel-in-progress: false
+
+jobs:
+  collecter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/actualites.mjs
+      - name: Enregistrer les actualités
+        run: |
+          git config user.name "wommat-view-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add actualites.json
+          if git diff --cached --quiet; then echo "Rien de nouveau"; exit 0; fi
+          git commit -m "Actualités : mise à jour automatique"
+          git pull --rebase origin main
+          git push

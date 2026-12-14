@@ -19,12 +19,13 @@ Les fichiers sont lus **uniquement dans votre navigateur**. Ils ne sont envoyés
 
 Ouvrez `index.html` dans un navigateur, ou publiez le dépôt avec GitHub Pages. Une connexion internet est nécessaire pour la police et les bibliothèques de lecture (pdf.js, mammoth, xlsx, JSZip) chargées depuis cdnjs.
 
-## Actualités en direct (facultatif)
+## Actualités
 
-Les navigateurs interdisent à une page de lire directement Google Actualités. Le dossier `cloudflare-worker/` contient un petit relais gratuit (Cloudflare Worker) qui lit le flux d'actualités et le renvoie à la page.
+La case « Chercher aussi dans l'actualité » cherche dans `actualites.json`, collecté **toutes les heures** par GitHub Actions (workflow « Actualités Wommat View ») depuis Google Actualités (édition Sénégal, en français), pour chaque sujet de `sujets.txt`. Les articles des 45 derniers jours sont conservés.
 
-1. Cloudflare → Workers & Pages → Create → Worker → nommez-le `wommat-actualites` → Deploy.
-2. Edit code : remplacez tout par le contenu de `cloudflare-worker/actualites.js` → Deploy.
-3. Copiez l'adresse du Worker (ex. `https://wommat-actualites.<compte>.workers.dev`) dans `index.html`, ligne `const NEWS_PROXY='';`.
+- Pour suivre d'autres sujets : modifiez `sujets.txt` (un sujet par ligne). La collecte se relance aussitôt.
+- Pour forcer une mise à jour : onglet **Actions** → « Actualités Wommat View » → **Run workflow**.
 
-Tant que `NEWS_PROXY` est vide, la case « Chercher aussi dans l'actualité » affiche seulement des liens vers Google, Bing et DuckDuckGo Actualités.
+### Option : recherche en direct sur n'importe quel sujet
+
+Le dossier `cloudflare-worker/` contient un relais gratuit (Cloudflare Worker). Une fois déployé, mettez son adresse dans `index.html`, ligne `const NEWS_PROXY='';` : la page cherchera alors en direct dans Google Actualités au lieu du fichier collecté.

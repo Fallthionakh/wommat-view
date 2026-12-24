@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-23T20:42:18.803Z",
+ "maj": "2026-12-24T01:29:25.990Z",
  "sujets": [
   "Sénégal santé",
   "Thiès",
@@ -17,6 +17,24 @@
   "santé numérique Afrique"
  ],
  "articles": [
+  {
+   "titre": "Thiès : la prison ferme pour avoir bâti au mépris de la loi et de la vie",
+   "lien": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPYm4xbndqYW5wbzhBVWd2TGxyMlJnUXNYa2FMMy03VlFUVUN2M1hVay1LdlducnBXVUowOUF0MkFPUjc4dEd3NEUzTElvU2cyaVRadDlkREJMcnhpeGRnUFM4Uy1hZ2pKVWxwSGJBajZaZnU2YnZMQlUyQkRpU1JSd2g5WFpPekVTTjdpRzlyVGkzLWZLX1pEbWNxbUpVc1FEaUJUaFA0WEE5cG1QZVE?oc=5",
+   "date": "2026-12-23T23:38:00.000Z",
+   "source": "Dakarposte.com",
+   "sujets": [
+    "Thiès"
+   ]
+  },
+  {
+   "titre": "Le COMES menace une grève de 48 heures, sur fond de frais d’inscription contestés",
+   "lien": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPZXdmbkxaYU5WVmlUaHNTTjFZMUFMS3ZYdHpfLVhRdzlyamF1OUlhblNsb0tYMllPRVJFVm45ZmRKVEpMaVZMUGNGS0RFVHZNeHR0cEZNbVpnRFBMVGdLaEJqYW5JWmhTelJZWWdZY0l5MjJ0ek9xNE5BMDBIc3RGUkR3UFUxUEdIMTllcFhNTWd2VHJQenlDUV9XenlkcVN4ZmNjei1SQmFHZkFWeTAtNg?oc=5",
+   "date": "2026-12-23T22:54:13.000Z",
+   "source": "Senego.com",
+   "sujets": [
+    "grève santé Sénégal"
+   ]
+  },
   {
    "titre": "Grippe au Sénégal : les salutations par poignée de main favorisent la contagion",
    "lien": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSVZzckNpaE9nd0pXZkhhRmJMYjJoUEhWS0pqNE1GZHRvWTFCeXRjMkt3OU1Fa2pqdDIwSW05YkJmaWMybjU1NGFkZmZuNDVzRVYtQzBKMGNwcF83d29XZ1FsUUM0ZEpqY3JyVEplVVlYdmV3V1ctemtPRG9MREthUV84Q1ppNVJtbzNwWHRCQUVwaktpUkRiV0hWdkt4RUd2UW9vTWtVOE0yUHhVSmc?oc=5",
@@ -630,7 +648,8 @@
    "sujets": [
     "Sénégal santé",
     "ministère de la Santé Sénégal",
-    "vaccination Sénégal"
+    "vaccination Sénégal",
+    "grève santé Sénégal"
    ]
   },
   {
@@ -4994,6 +5013,15 @@
    ]
   },
   {
+   "titre": "Actualité | La DFC stimule la croissance de l’Afrique par de nouveaux investissements à Port-Louis",
+   "lien": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPSE9RVHpUVHdjSXM4QVQwQjFGR1Bwb0NoWFhfZzloekZNb09zVVdzb1Q3MkpkNHNwVTBOd0RhdXBwRjFRVVhMMHF5Szk4VFZMeU51dU1XUHZ0bklzdHlsZWI1b09CcVRrWTBZWXh4X25kNVB5N2ZRd0xnTHo3VGoxX3RJOUVRblpCWTZmSVFjU3FZdFZ1SVdITGVsR3BlREpLQ05sc0FXYU9kYzFYbmR3cUloSGVGMWlROFVCYkxxWWJIZ2dUYlRXS3NVVkpmeUphaEx1NmpsdG8wZjg?oc=5",
+   "date": "2026-12-09T19:23:37.000Z",
+   "source": "mediacongo.net",
+   "sujets": [
+    "santé numérique Afrique"
+   ]
+  },
+  {
    "titre": "Thiès : Habib Vitin critique la piste russe et défend ses projets pour les jeunes",
    "lien": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNcmVpSGt3S3dwWmM2NlhMRHVlRWNjenVaSFh4a0h3QUFkS3ZZM21CYnIxZUlNblRjVnJpbENrR1BFYXg5d2V6S3A5Qk1TT0ppeUZhamZqeHhab0JackpNUGxDX1dEa1pBdVFKMkswN0cyUVhJRGpHUE9XTnQ2UGJJSVNFQ2kwTmNaNXBPbHdOYmYtQzFzc1Z0dXdjLXJZWUhDbFU5RlRHOE53SHZUMGFzMzVHTXdjaUlw?oc=5",
    "date": "2026-12-09T18:28:00.000Z",
@@ -5501,33 +5529,6 @@
    "sujets": [
     "Sénégal santé",
     "hôpital Sénégal"
-   ]
-  },
-  {
-   "titre": "Accident de la circulation : 11 morts dans une collision à Sindia",
-   "lien": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZ1dNRU01VFhCMWNZQ2t6M3YwN1NtRmpBZUtwZTFEM2pGUmxLMGd0Z19KSnFFTlFKLU5YWlAtLTRvaHJWUkpWWVBIX091eTJ4UFlCdWRfY0RQdFZUQkV0Yml1V3RIX1B1b1dxcURibnM2RnVIR2cxTHpUWm1BZGtWT3R0ZHBSZUQxRlVHVk1SMjc?oc=5",
-   "date": "2026-12-08T10:45:16.000Z",
-   "source": "LeQuotidien.sn",
-   "sujets": [
-    "Kaolack hôpital"
-   ]
-  },
-  {
-   "titre": "Méningite et fièvre typhoïde : l’OMS et les pays africains réunis à Dakar pour accélérer la riposte sanitaire",
-   "lien": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNdzNSNEl3RXZzeXBCTkNLb0RYV2J6ZTBLdWlqdU41alUwVmlqTVdKNXk1enFoV0ptRVNSRzU2NGcwOUo0eGhzR1ZrblNKNjVGWkJQTnlldmZBLUZMTEdHVGdxUUZjNlAtd1JQSE5iWkxEOVRDR0FzN2pXcTdmNHFWZU9ZVlo4cnY4Y0pBUXZvZ3ozWmc1Qm1HV1g5TGxZYV9aQUVCVENnNlYxcWhtWnQ0MVYyMzFIUFo3YlN5MEpLU19XNUwzM2pn0gHPAUFVX3lxTE9vcXp5d1lLSGRXQXhQc1IwSWN3RWg4cU9IcGVPR1lnb1pmQnRhbjFLTGZMMGJCODhCSE4yU1VPdWF3MlUxY2FyVFl0MVk5dm9Ual8zZC0xWEt3NFhYdnhOYldWeE5NN0NBUk5qTGc1empNTmx1ZHRkQzNyck9yVGIwTjZsQ3d5VTRXUkxsYlUwRFYwMjFiUEt6bWhIdms4NTlYcU9ZYU9BSVlLX2I2cjZzZ0Z2SkVpYTdvc3AwWF9FSWZRQjlxVV9YOW1yeUstWQ?oc=5",
-   "date": "2026-12-08T09:39:55.000Z",
-   "source": "Mali Actu",
-   "sujets": [
-    "vaccination Sénégal"
-   ]
-  },
-  {
-   "titre": "Santé : Se soigner ou préserver le budget alimentaire, l’arbitrage de familles sénégalaises",
-   "lien": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSjJvdFk0Uzh5TFpGR0RDeFN5YnpPeFRjdlp1OV94dEZjY0JwQkVmUWFRQUp0RUNoT1pQWTZFWjdvb0RndUJCS0dud0NXOHNLNmp5SnY0TnQzalZyRVVVV2NBcTUyYjdQd0F2S3VsYUZZVUdGTUUxNXZMQnBCYUUtOTgtUExSdWlWNTJRNGxEN2JpRDZOMmRGOXRVRks1VHNNYlJZZmJwMHNmanpGejVhaG1Fa0p5a0pSYlZBQU13S2JNelpmZ3c?oc=5",
-   "date": "2026-12-08T09:17:00.000Z",
-   "source": "DAKARACTU.COM",
-   "sujets": [
-    "ministère de la Santé Sénégal"
    ]
   }
  ]

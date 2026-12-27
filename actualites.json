@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-27T14:39:08.812Z",
+ "maj": "2026-12-27T19:48:24.054Z",
  "sujets": [
   "Sénégal santé",
   "Thiès",
@@ -18,12 +18,67 @@
  ],
  "articles": [
   {
+   "titre": "Hôpital Abass Ndao : Ce que l’Ordre des médecins a confirmé concernant le Dr Mbacké Dia",
+   "lien": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOS0x0RUxTT1JBWkNPX21zQmZVdlVTLVJNbjdDZjk4eDF3bG43cWRQTGZCUVBPQkdCMDBWNVVITmcyMTZQYWwzVTJpRU5ZLWVkNTNySDJwQ2JPV3dQYUF1VHFUT0xJb1BScWJKd2U0Y1pyZUZiNE9wWFJTY2pYT0xhSmpHbkZMcnlTa0FIeFlvb09TT1dkcTcxaGg0cGE0TEZUZGUyT2dVTkszbUhXZXk5Smh3T2cwN1FWblRFOUxvbTY2MmtyY1lCNGZqUWE?oc=5",
+   "date": "2026-12-27T18:55:52.000Z",
+   "source": "SeneNews",
+   "sujets": [
+    "hôpital Sénégal"
+   ]
+  },
+  {
+   "titre": "Autoroutes au Sénégal : un préavis de grève vise la Segea à partir du 3 janvier",
+   "lien": "https://news.google.com/rss/articles/CBMipwFBVV95cUxObllaVEMzRnFhWmx6dHFQRGtxM0FhNUl4a2NyQWo4dkM5S0pUeFA5Z2tXQ1kyZzFhelJwdDFUS0w5aFRfSWVHTXZqVXNFZ0IxVlRSXy1fLVoyNE1hRERXakx0ZG42OFItUkpXWWpQZTFKMEZySGlGZmtmZ3dLSVQ2YjBUNDRsZ2Y3czhOZWxVZmpnVkVuR2U2YXpscGEwdS1jaURaVnVmMA?oc=5",
+   "date": "2026-12-27T15:08:09.000Z",
+   "source": "Stéphane Larue News",
+   "sujets": [
+    "Mbour santé",
+    "grève santé Sénégal"
+   ]
+  },
+  {
+   "titre": "Affaire Dr Mbacké Dia : La mise au point de Seneweb sur son arrestation",
+   "lien": "https://news.google.com/rss/articles/CBMixAFBVV95cUxObjAyQV9mb0QycjFMYUNnRHRZOUNxc0NWZHY5YzFPUmlTYU9sQWpwLWxQOHdFY3JfaTRCaEZLdnd1UGVQM09kT1hxb3dvMHhZR25LSC1SVW1LWkRvNmxvbDdSSlExcmxxRGlCVWU1Wm1CYVNUVURoWUdRMVZNNU9RUGkzZ19DYU9WV2FwSm10U25QczZPWTNTaTZOaDlDZVhib3llWHM4LUhqb19uTXFfdDBHb2ctR1N4Yy1vRF9ZNmQ3U09H?oc=5",
+   "date": "2026-12-27T13:59:38.000Z",
+   "source": "Seneweb",
+   "sujets": [
+    "hôpital Sénégal"
+   ]
+  },
+  {
+   "titre": "En bref : Idrissa Seck, boutiquiers, couverture santé, pont Émile Badiane",
+   "lien": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNem9XNGNMc1lTUHRQRDJuXzZpbW1Wd0ZIaUVOREd5S2FkSy0wUzFaZGpVN3pCT0cyWWJMX3RnWHFVLTJUYm0zN0lUYW9QUVNVNGR4S3F3WjlOS3NJbFAxTVVocm5WdGhraU1xeTl3N0pvbGgwbGM5SzJFNGtKajJqQWx2c2FlQWxacGlwcDFNQW41RHhfNm14YjBnYzlXaXRHVGdjV2RR?oc=5",
+   "date": "2026-12-27T13:28:00.000Z",
+   "source": "Leral.net - Sénégal",
+   "sujets": [
+    "Sénégal santé"
+   ]
+  },
+  {
+   "titre": "Justice : trois jugements rendus à Dakar, Diourbel et Mbour",
+   "lien": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPR3BMNnc3V0tyajVSZzUzaHRhWWdSTVdIcUR6ZU1vWXR2UGFkZGd5VjY1b0NoQzlHRnBhNW5pMnQ5UmlQQmx1V3QtQ1NqNF9nY0ZtcHpOR1lmc3pUS0hDLU5sekRKejI1QV91c1dnd0piWlF2SXNVQlYxdDhYR0h4TkctclJxZjJ3RGI4ZU5Xd0s4a0s5SFE?oc=5",
+   "date": "2026-12-27T13:26:00.000Z",
+   "source": "Leral.net - Sénégal",
+   "sujets": [
+    "Mbour santé"
+   ]
+  },
+  {
    "titre": "Accord FMI-Sénégal : les étapes clés du processus",
    "lien": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9KS0I1R0VOU1RGZnJ3WDZja0k1bEd2RVJaR2UzWktYZW9mc0FrMjN5VmVTMjNtTmp1THBkb1hadDZFNThKSkV4QnRCTkx1RHMtUlJHNVN1RzVyM3RJQ2NqUXRraHRnaWpOZXBqY0xFMUh5U3NiVDVV?oc=5",
    "date": "2026-12-27T12:55:51.000Z",
    "source": "Dakar92",
    "sujets": [
     "couverture maladie universelle Sénégal"
+   ]
+  },
+  {
+   "titre": "Arrestation du Dr Mbacké Dia : les précisions de l’Ordre des médecins du Sénégal",
+   "lien": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNUVhoSnFnSnJvWVoxZTRtb1MwR1lhQXdURXBmT3F3WEIwakxyaWZLYkdGd2YtUVpEV1hRb1FFVnB2dHBFQ2hUbVpZbDljR1V0QU1uY3EzWDJwcjlfbDZwSWZTQzZqWERGUElOU0pnVmFlNWdoNXdzZXlPa2xvMXJnb0U3UEtKVHc0QXFLMk94M3hrTmozVWJYeTBpREQ2X0Z2YldBY2NzREYzRktUYnE5d0UwMFV1UXh1Z1E5WlVMaGdDOU9WcW5hNUtCbUNLNnM?oc=5",
+   "date": "2026-12-27T12:45:13.000Z",
+   "source": "Seneweb",
+   "sujets": [
+    "hôpital Sénégal"
    ]
   },
   {
@@ -227,6 +282,15 @@
    "source": "Senego.com",
    "sujets": [
     "hôpital Sénégal"
+   ]
+  },
+  {
+   "titre": "Refondation de l’école, recrutements spéciaux, carrières des inspecteurs : le SIENS hausse le ton à Thiès lors de son 5e congrès ordinaire",
+   "lien": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQa1YzbklTOUJudDJISEV3NF8ydzg0NTB4Mks4bWgwZDNVeFRYRy1nZ3E0cnFOVUpLcDFHRUtNWXo5WG5DRnlzZS1DOS03VnNPSUJBN2U0V2tDWU9FbXFfTTVOWUNxMHhsX2w4dDhZWkcxREpLMTdyNDR3dGpTQlhIcDd6U0RlcTFPZTUyY1otSDI3MUFoY0JsOFhxVUc1UFBaaV9xQ0dhOW82OFg3OEoxWVJpZ2FZLUxQVXdBOUlCajcyMUluTjdKdWRUSTh1eHg4WEtFNnRQVS1CQVNzVEpzTU9YNDFGSWJoMlFz?oc=5",
+   "date": "2026-12-26T18:31:00.000Z",
+   "source": "DAKARACTU.COM",
+   "sujets": [
+    "Thiès"
    ]
   },
   {
@@ -445,6 +509,15 @@
    "source": "Thiesinfo",
    "sujets": [
     "Thiès"
+   ]
+  },
+  {
+   "titre": "Sénégal : un bootcamp technique début 2027 pour accélérer la dématérialisation des services publics",
+   "lien": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxNMlZyYVY2LVBmZ0dneWdDcUF5a2JwNC1MVTZZS1hQbW9MelB6QkZaLVFJWmRvX0NLU3hXSUhQOXlUOEpSSDR4LU5HR3hIM2dxc1FsTDBEMVRpQ0g2b0txMlZ3QURjTWVZaWI2NzZsWUNyMjd3Z19tZTVVUjk1MmhyZ3U3S1ZRVlA3aDFNRUpkQmh5VW5YcHhvQ2g3YjVvVXl0bnB3VjRYYndKRUp5dlhjc0lXZlZld2lNdGxSb2U2d2pDRkR3OFZWOC1rRjQ1a0FTMlZDZkVGRDdVdGJ0UE9RTmVBeTN0eXAtUnVleUNjRG9DQmR0dlJYdXZ4VQ?oc=5",
+   "date": "2026-12-25T15:51:00.000Z",
+   "source": "We are Tech",
+   "sujets": [
+    "santé numérique Afrique"
    ]
   },
   {
@@ -845,6 +918,15 @@
    ]
   },
   {
+   "titre": "Thiès : le «Téra-rassemblement» de Pastef fixé au 2 janvier 2027, après deux reports en décembre",
+   "lien": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNZDM3LVNmTnE0dlh1SlQ0SHpfLW5TX0RnYmRJZXUxa2lFZ3hOQ0FEbzNxdW90dmpLZzF2bUhHcTBkc2NTOHF1cVBrTllnQU5VUUlzNk14ZGNzSDVzMXljTXdMMG13UUxMX1E0VWxoa1k1eGQ4T2VxSmZVTW5mREtxcU5tNHJ0Y29HblB4cXY3YlhjbGc4ZTRwNGlNT0RPNjI0NmE4YVI3bFYyU0lYb3dFT3RjLWlwVTc5eFZ3VkNJek5Da1Y1Z2YtZlFzOA?oc=5",
+   "date": "2026-12-24T14:06:00.000Z",
+   "source": "Pressafrik",
+   "sujets": [
+    "Thiès"
+   ]
+  },
+  {
    "titre": "Santé : Soutoura a facilité l’accès aux soins de 720 patients au Sénégal en 2026",
    "lien": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZm5HNnJtZW1aYXE0Y2ZrVXhfZV9IcVRfWGlHMTE4eUZ1TXJyQ2dyNlU1cDVhMkZmdXp4ZE5MbTRYVlc5bDJFck8zZnJxdzhKazd6U1JjdlpmWlFpNkRBdmNFaDdzdjRGclptY0JFelhsR1FyV0dOWEVkTHBXdzBvbWtjcmdZRkgtbDVESFQ1X1ZnNE1FMy13RQ?oc=5",
    "date": "2026-12-24T13:24:00.000Z",
@@ -914,6 +996,15 @@
    "source": "Dakar92",
    "sujets": [
     "vaccination Sénégal"
+   ]
+  },
+  {
+   "titre": "Joal : Le pêcheur frappe sa colocataire enceinte et provoque la perte de sa grossesse",
+   "lien": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMXdKUUVGTG9IdXQ5SUZVSjFhZFFHOFZDUzRDaWpzZXNMX004MW8yRkRUVXRTZWtBM0pPZ0xLenhnak41OGRjWHFTaHVDQU5mMzJmVjZUVE8xcXZNMGZJU1l1ZUlpMGNTTEY2UHJyWWtsNWhNeElyMnIyVVpCenowY21HWDlmT3pwNGRzRnNqTDVSS1hwcHhWTE53MFlGTTk4MHJnYzdvQnZLblU?oc=5",
+   "date": "2026-12-24T01:05:32.000Z",
+   "source": "Xibaaru",
+   "sujets": [
+    "Mbour santé"
    ]
   },
   {
@@ -5285,6 +5376,15 @@
    ]
   },
   {
+   "titre": "Santé : la Fondation Ma Bannière reçoit une clinique mobile de l’UNFPA pour rapprocher les soins des populations rurales",
+   "lien": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNSWY5TzQxM25ORUpVQmlhclpZdmo5UzRGRnRnN3RpUjBFR21VTUNfVEt3RWdRb2Q2UnVjUXNsM25lQzVlaEdUZlFYbXBySnlLanNzbGhVSmQyMkNJMC1XMVlnQ2NnMmI5TV8tcTF6NngxalNaSEk0Q3pyVmFwVHlSLU9KS3FjZUVvV3pBaDNQenZzMXN6RmtUcnRROXBKaXE3ZEZmQmZITHpXOEJ3V1BTTWRfYjBjeEFNOVJYd2plbzRRWldTVm5zNXdrU1NWQmxsd2JxaDZOLUFxUEV4b1d4TnJ6aUhtbU01N1ZRWg?oc=5",
+   "date": "2026-12-12T08:00:00.000Z",
+   "source": "Gabonactu.com",
+   "sujets": [
+    "ministère de la Santé Sénégal"
+   ]
+  },
+  {
    "titre": "Reportage Afrique - À l'institut Pasteur de Dakar, former la jeunesse aux métiers liés aux vaccins",
    "lien": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOcDlQNGVVdURVOG5xWlBJZF9CZWlROVNYa05jQko3bDFrbVFuOW5SZWlUX1lfMjVVNkVXZ0JyczYtdnpOUHBpTVA4dVdyd0xJcU9Wb1RMQlNHMmZNMFJORmEzVFQybm5YdnpNUTFQYW1LYVYtSVI5SVZQTUR2SkN1VWRGS3p0aFJHT1BVdkpHcUdVTGJDQ1dJZ3FyV3JSYnp4ZEZTSHJGcGUxeWNZZmJuemo2ZzF4SUctcVpMaDlmelVjM1JKOE5say1qQzN1alRJQkNWaFhueXk4U2piT094RzJiZGo?oc=5",
    "date": "2026-12-11T23:02:00.000Z",
@@ -5449,106 +5549,6 @@
    "source": "DAKARACTU.COM",
    "sujets": [
     "hôpital Sénégal"
-   ]
-  },
-  {
-   "titre": "Thiès : la 46e promotion de l’ENOA présentée au drapeau",
-   "lien": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPOFJlRzVsd1J6QjVpdnE4a0xtN1I0WkIxNmtyaTZ3bXM2X1R2RG1iVUlIemxrR1I5X3Q4ZHktcHAtU0std19fNVVBY1JZWGVacFhHT0FKM0tDWEc0OEdwYXRkVnZDS2QwUTBmTDZIaE04WjdlbFRqQzRIbXg4dXFFRVRRWGJPdGVtLUxHX3RJZXFaQWhRVlE?oc=5",
-   "date": "2026-12-11T17:29:00.000Z",
-   "source": "Thiesinfo",
-   "sujets": [
-    "Thiès"
-   ]
-  },
-  {
-   "titre": "Émirats arabes unis : Macky Sall honoré aux Forttuna Global Excellence Awards 2026",
-   "lien": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPamh0QTVtRUxjeVVJbjlRWXQxc3NLQ3VFbTc0QU5tVkU5MmV1cnd1WExrTUJab2R1UG0yRGxsSFpNMEZpYThTLTZoN0RUWmhRbWRKZHVQNDZ4eWRnNEk3VFZPd0N2Mzc5OWNFdkpvTGRDS0dZX1dkV29aT1BsMHBqUkJqbGIyT3c4OWJ0QzJpY3NZa2FpdEw3Mm9iUmloVkVpNVhyc21rVFpvcnpUeEFKcXFfWlJyUDNOTkFwSUdtVWFxel81WWZz?oc=5",
-   "date": "2026-12-11T17:14:58.000Z",
-   "source": "SeneNews",
-   "sujets": [
-    "santé maternelle Sénégal"
-   ]
-  },
-  {
-   "titre": "Émirats arabes unis : Macky Sall guest-star des Forttuna Global Excellence Awards 2026",
-   "lien": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQZVdwLXpyNDRhVHlieE5hTUhWUm4yVnNNa29WdGdfbTR5TGs0cHV4ZUxiN1lRSzIzYjhPdTdkT0RSZ200ODJlX3pmZ1pPSjFlZGpiSlVIU28tTXFiV3VzemtqNDJnWGl3bUhpOVAtTUlYNTM3MWZTeVFWZXdza0hkR2UwV0o0cTJTQWUtWXU0VWNuNnRDOVlneFJ2M3h2bHU0cWxrZ1o2R2hxNUtyV0RqU1piWmtJU1NyOWlZQmNEQ3IzdkV5UWVrLXNTUm4xdzk5TXVLTVRSd2sybURYWjJ4aQ?oc=5",
-   "date": "2026-12-11T16:25:20.000Z",
-   "source": "Seneweb",
-   "sujets": [
-    "santé maternelle Sénégal"
-   ]
-  },
-  {
-   "titre": "United Arab Emirates: Macky Sall to be the guest of honor at the Forttuna Global Excellence Awards 2026",
-   "lien": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQZVc4WGYyQXU5clBMWUkyMS1qQW1PeWJNRmhBX0tLUlo3eVo5NmlwdTBrRE5TQmNtczR5Y1V6SGNlVTBBX0pRNUhXYkNpdnc2QmhsWEd2eVAyVDAyS3hDNWY1bWd2dkVYMDN3RVAzZ2ZtOXNHTmxEUlRjRE55X3NiR1JJVnJjR2RQQ3paUHdhemxpcDZ1bC13SWV2TGNOYXp3VnBNeUlJbWNxY2xnekpXZllKMDdmUFNGal80emw1LUFvSkZLV2Z1a0R2ZVUzbjdIZktIaTZUWW0tbTVkU1l3MA?oc=5",
-   "date": "2026-12-11T16:25:20.000Z",
-   "source": "Seneweb",
-   "sujets": [
-    "santé maternelle Sénégal"
-   ]
-  },
-  {
-   "titre": "Ouverture à Casablanca du 2ème Symposium de l’éducation en médecine dentaire en Afrique | Page 5",
-   "lien": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQT2l1XzNwUzdxTkF5b0trLWlfZklxUUFjQWRtZ0VzNG9wTDAwaHpYbWxLMmswMjM1bkdtZ25MQ3R4cU9HdmduZVBSeGQ5ZHMwNmRrRlpnT3BTZ29fanlFZnZYa1Z6c25XWElOalRVWWdkV01nZHRlaGluMC1nSHJoN0xtS08wUHF2WkJ2N2JicTMxeXU1MG4wSXJtTzN1dUlRX2tpY2FzY1FReW9hWERSNFJ5RDFSSng2OTlHN2tmMGVxa3RhcWJrM0dXeTlfM29FQ2tJWTQxYWgzdl9fZEswV18zVXZudzRnYkpOQldqTElTa0NLR0p4bg?oc=5",
-   "date": "2026-12-11T16:08:35.000Z",
-   "source": "| MapNews",
-   "sujets": [
-    "santé numérique Afrique"
-   ]
-  },
-  {
-   "titre": "Thiès Nord : la mairie mobilise 5 millions de francs CFA et du matériel au profit de plus de 130 daaras",
-   "lien": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPMkg2T2tsVGMxNEk5N01PMENaWTRWNW5HQ1JDbkhFM0REeHpGUzA2TWFoZGY2VzMybUU0ZGFsQl9ja1lfeW85elBrb1ppaHZxYml0cURzSlRzZk01aTJxMGo4TVB1Y2laSGFKMVVzVDFFV2xxb2pCWWZYWE1FZE1uc0pyMWJpTExGcE82bjlkRkI2LWhzUGUxZk1aVGVlcllMaDVUVU1LcG9TVkh1R2MzMnZTZHFBNkdE?oc=5",
-   "date": "2026-12-11T15:45:00.000Z",
-   "source": "APS - Agence de Presse Sénégalaise",
-   "sujets": [
-    "Thiès"
-   ]
-  },
-  {
-   "titre": "Bénin : Coris Bank obtient une garantie de 8,4 millions $ de la DFC pour financer des PME",
-   "lien": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPVEpnUTBqbENZYU1XbEpWNzVwa096NzFNVXBlOUJSSDhvOExNTTdsR0pYcmc5NlZybFI2SnZpaGloZjZUN0MzWUIyNGxjZGExQ0JTZ3ZCY2NNUDA0U0I0YjJ3a1IxZjBMMUhKeFJMRmx3ZDQ4R3R3QmZYWWVuMHlQWnVsNVVyRXp4MXVab1pscThLSThra2t4UngzZlZxV3prc3NfR090aVNJX3BOM1dHWGVIQ2xKc05TcnRkdmlBUnNIUmM0RnRjaEc4Z2JjUFZmU2FUUHNSMXNDVjk3N1E?oc=5",
-   "date": "2026-12-11T15:42:00.000Z",
-   "source": "AGENCE ECOFIN",
-   "sujets": [
-    "santé numérique Afrique"
-   ]
-  },
-  {
-   "titre": "Thiès : des agents sénégalais et congolais renforcent leurs compétences en gestion forestière",
-   "lien": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNODJEdGVTTlFDd29DNFZkVVAwbWxxRmV0OFI4d2ZDeXVKOExVY3hqckQ5dmlfRUJoZmlOSE5OMm5xdFV4M0FXZmt3ZzU5U3hGM0FKN0p2LWF5SUc5ZGw2b3VMdjhZTlRyclBMWVgwV1g1UHhGaGw5d291Uy1RTVBueXk2Qi1STXltTTdrUGpXMmxhU3BOMk5aTG4yRl9mMWs3azFUYWlLcG1weGs?oc=5",
-   "date": "2026-12-11T15:42:00.000Z",
-   "source": "APS - Agence de Presse Sénégalaise",
-   "sujets": [
-    "Thiès"
-   ]
-  },
-  {
-   "titre": "Le Sénégal ne compte que 41 spécialistes de la santé mentale, selon un officiel",
-   "lien": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQRUdPaVlrM29OVkVVZ082R0hxdmZCSGZUd1JpTHNBY3pSd2E1UnJIck96bHBEeTN4QXNycUVneDlranJqLUF5d1c1c3VXTmpJSkh3dndsSWRzQTNUd3dEejhXSkY2Tlk2T0tZRnB2QlNnVXYzQzQ5LUpTNGN0N2F1cEdZb2FEOTJwNEZxZFpmZ3dMVS1YQjF2SWV3?oc=5",
-   "date": "2026-12-11T14:50:00.000Z",
-   "source": "APS - Agence de Presse Sénégalaise",
-   "sujets": [
-    "Sénégal santé",
-    "ministère de la Santé Sénégal"
-   ]
-  },
-  {
-   "titre": "Paludisme : 634 000 décès enregistrés dans le monde en 2025",
-   "lien": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNXzdsb1hwMG51NERWX1JQaFlsRGM1cUZLNF84ckQ4SWhBTldFZzVydWtzWFFwRXBDR1RtNU13Ylh6WkZyQlFzeDNTcDluNlE0dTBkVlF0SlJTd01pWXFZd3dZelBqUVB4OXdhemdfeUFndlJ0eWI5a3JNWlRPVkh3Rkl1Ni0?oc=5",
-   "date": "2026-12-11T14:15:45.000Z",
-   "source": "Mali 24",
-   "sujets": [
-    "paludisme Sénégal"
-   ]
-  },
-  {
-   "titre": "Instant santé",
-   "lien": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9LMlZ1dVJHQ2VINFFoOVVUVVU4MFJ1aVp0a1A4QU1HZ2pDWXNyUkF4OGNNejZQU2N2Q203OGUwTnVxeFVVVUxhOC1CcDd6eUFGajl6d3Faa05LeG14MlBaOUVRb1BTSDhVQ0pwbk1iNGpkbjZUOFg0MkxB?oc=5",
-   "date": "2026-12-11T14:04:32.000Z",
-   "source": "CANAL+",
-   "sujets": [
-    "Sénégal santé"
    ]
   }
  ]
